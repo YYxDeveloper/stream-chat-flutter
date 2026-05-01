@@ -43,11 +43,48 @@ ThemeData docsScreenshotsTheme() {
   );
 }
 
+ThemeData docsScreenshotsDarkTheme() {
+  final streamTextTheme = core.StreamTextTheme().apply(
+    color: core.StreamColorScheme.dark().systemText,
+    fontFamily: 'Roboto',
+  );
+
+  return ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    scaffoldBackgroundColor: const Color(0xFF000000),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFF000000),
+    ),
+    extensions: [
+      StreamTheme(brightness: Brightness.dark, textTheme: streamTextTheme),
+    ],
+  );
+}
+
 StreamChatThemeData docsStreamChatThemeData() {
   const roboto = TextStyle(fontFamily: 'Roboto');
   final base = StreamChatThemeData.light();
   final textTheme = base.textTheme.merge(
     const StreamTextTheme.light(
+      body: roboto,
+      bodyBold: roboto,
+      title: roboto,
+      headline: roboto,
+      headlineBold: roboto,
+      footnote: roboto,
+      footnoteBold: roboto,
+      captionBold: roboto,
+    ),
+  );
+  return StreamChatThemeData.fromColorAndTextTheme(base.colorTheme, textTheme);
+}
+
+StreamChatThemeData docsStreamChatDarkThemeData() {
+  const roboto = TextStyle(fontFamily: 'Roboto');
+  final base = StreamChatThemeData.dark();
+  final textTheme = base.textTheme.merge(
+    const StreamTextTheme.dark(
       body: roboto,
       bodyBold: roboto,
       title: roboto,
