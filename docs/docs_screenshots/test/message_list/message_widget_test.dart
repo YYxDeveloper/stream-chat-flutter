@@ -5,6 +5,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_core_flutter/stream_core_flutter.dart' as core;
 
+import '../src/golden_component_factory.dart';
 import '../src/golden_theme.dart';
 import '../src/mocks.dart';
 
@@ -32,15 +33,17 @@ Widget _buildMessageScaffold({
   return MaterialApp(
     theme: docsScreenshotsTheme(),
     debugShowCheckedModeBanner: false,
-    home: StreamChat(
-      client: client,
-      streamChatThemeData: docsStreamChatThemeData(),
-      streamChatConfigData: configData,
-      connectivityStream: Stream.value([ConnectivityResult.mobile]),
-      child: StreamChannel(
-        showLoading: false,
-        channel: channel,
-        child: Scaffold(body: child),
+    home: GoldenComponentFactory(
+      child: StreamChat(
+        client: client,
+        streamChatThemeData: docsStreamChatThemeData(),
+        streamChatConfigData: configData,
+        connectivityStream: Stream.value([ConnectivityResult.mobile]),
+        child: StreamChannel(
+          showLoading: false,
+          channel: channel,
+          child: Scaffold(body: child),
+        ),
       ),
     ),
   );

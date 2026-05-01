@@ -8,6 +8,7 @@ import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_chat_localizations/stream_chat_localizations.dart';
 import 'package:stream_core_flutter/stream_core_flutter.dart' as core;
 
+import '../src/golden_component_factory.dart';
 import '../src/golden_theme.dart';
 import '../src/mocks.dart';
 
@@ -57,63 +58,65 @@ class _PhoneWithComposer extends StatelessWidget {
       localizationsDelegates: GlobalStreamChatLocalizations.delegates,
       theme: docsScreenshotsTheme(),
       debugShowCheckedModeBanner: false,
-      home: StreamChat(
-        client: client,
-        streamChatThemeData: docsStreamChatThemeData(),
-        connectivityStream: Stream.value([ConnectivityResult.mobile]),
-        child: StreamChannel(
-          showLoading: false,
-          channel: channel,
-          // Builder gives us a context that carries StreamChat + StreamChannel +
-          // locale-aware translations — used by both the DeviceFrame screen AND
-          // the floating composer below.
-          child: Builder(
-            builder: (ctx) => Stack(
-              clipBehavior: Clip.none,
-              children: [
-                DeviceFrame(
-                  device: Devices.ios.iPhone13,
-                  isFrameVisible: true,
-                  screen: Scaffold(
-                    resizeToAvoidBottomInset: false,
-                    body: const _ChatModalBody(),
+      home: GoldenComponentFactory(
+        child: StreamChat(
+          client: client,
+          streamChatThemeData: docsStreamChatThemeData(),
+          connectivityStream: Stream.value([ConnectivityResult.mobile]),
+          child: StreamChannel(
+            showLoading: false,
+            channel: channel,
+            // Builder gives us a context that carries StreamChat + StreamChannel +
+            // locale-aware translations — used by both the DeviceFrame screen AND
+            // the floating composer below.
+            child: Builder(
+              builder: (ctx) => Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  DeviceFrame(
+                    device: Devices.ios.iPhone13,
+                    isFrameVisible: true,
+                    screen: const Scaffold(
+                      resizeToAvoidBottomInset: false,
+                      body: _ChatModalBody(),
+                    ),
                   ),
-                ),
-                // Composer floats on top of the device frame (not clipped by the
-                // screen viewport). bottom: 20 lifts it clear of the very bottom
-                // edge of the frame. left/right: 24 aligns with the screen
-                // horizontal insets of the iPhone 13 frame at ~460 px width.
-                Positioned(
-                  bottom: bottomInset,
-                  left: leftInset,
-                  right: rightInset,
-                  child: Material(
-                    type: MaterialType.transparency,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: ctx.streamColorScheme.backgroundElevation1,
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.15),
-                            blurRadius: 16,
-                            offset: const Offset(0, 4),
+                  // Composer floats on top of the device frame (not clipped by the
+                  // screen viewport). bottom: 20 lifts it clear of the very bottom
+                  // edge of the frame. left/right: 24 aligns with the screen
+                  // horizontal insets of the iPhone 13 frame at ~460 px width.
+                  Positioned(
+                    bottom: bottomInset,
+                    left: leftInset,
+                    right: rightInset,
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: ctx.streamColorScheme.backgroundElevation1,
+                          borderRadius: BorderRadius.circular(24),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.15),
+                              blurRadius: 16,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        clipBehavior: Clip.hardEdge,
+                        child: Padding(
+                          padding: EdgeInsets.only(bottom: ctx.streamSpacing.md),
+                          child: StreamChatMessageComposer(
+                            onSendPressed: () {},
+                            onAttachmentButtonPressed: () {},
+                            placeholder: ctx.translations.writeAMessageLabel,
                           ),
-                        ],
-                      ),
-                      clipBehavior: Clip.hardEdge,
-                      child: Padding(
-                        padding: EdgeInsets.only(bottom: ctx.streamSpacing.md),
-                        child: StreamChatMessageComposer(
-                          onSendPressed: () {},
-                          onAttachmentButtonPressed: () {},
-                          placeholder: ctx.translations.writeAMessageLabel,
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
