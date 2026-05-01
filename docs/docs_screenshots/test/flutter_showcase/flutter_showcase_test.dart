@@ -99,7 +99,8 @@ class _Phone extends StatelessWidget {
   final messages = <Message>[
     Message(
       id: '$channelId-msg',
-      text: 'I wish I could go back in time and see this in person. '
+      text:
+          'I wish I could go back in time and see this in person. '
           'Check https://flutter.dev for the latest updates!',
       user: author,
       createdAt: DateTime(2024, 6, 1, 14, 50),
